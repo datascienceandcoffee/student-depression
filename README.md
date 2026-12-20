@@ -17,6 +17,7 @@
 <p align="center">
   <a href="#summary"> Summary </a> •
   <a href="#data"> Getting data </a> •
+  <a href="#datainfo"> Getting to know the Data </a> •
   <a href="#munge_eda"> Data Munging and EDA </a> •
   <a href="#mine"> Mining the data </a> •
   <a href="#models"> Building the models </a> •
@@ -35,6 +36,27 @@ This project explored how academic pressure, financial stress and lifestyle fact
 The Student Depression Dataset is a public dataset, which is stored in Kaggle.
 [View the open Dataset]  (https://www.kaggle.com/datasets/hopesb/student-depression-dataset/data)
 
+<a id = 'datainfo'></a>
+| Feature | Description |
+|---|---|
+| id | Identifier for each record. |
+| Gender | Recorded gender. |
+| Age | Age in years. |
+| City | Recorded city of residence. |
+| Profession | Recorded profession, used to select student records. |
+| Academic Pressure | Numerical rating of academic pressure. |
+| Work Pressure | Numerical rating of work pressure. |
+| CGPA | Cumulative Grade Point Average, representing academic performance. |
+| Study Satisfaction | Numerical rating of satisfaction with studies. |
+| Job Satisfaction | Numerical rating of job satisfaction. |
+| Sleep Duration | Reported sleep duration category. |
+| Dietary Habits | Reported dietary habits category. |
+| Degree | Recorded qualification or education programme. |
+| Have you ever had suicidal thoughts ? | Recorded Yes/No answer about having experienced suicidal thoughts. |
+| Work/Study Hours | Reported hours spent working or studying. |
+| Financial Stress | Numerical rating of financial stress. |
+| Family History of Mental Illness | Recorded Yes/No answer about family history of mental illness. |
+| Depression | Recorded outcome label: 1 indicates depression and 0 indicates no depression; not a confirmed clinical diagnosis. |
 <a id = 'munge_eda'></a>
 ## Data Munging and EDA
 
