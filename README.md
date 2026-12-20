@@ -125,6 +125,8 @@ print("Extra exact duplicates:", n_raw - len(df.drop_duplicates()))
 print("Extra repeated answer rows, ignoring id:", n_raw - len(df.drop_duplicates(subset=content_cols)))
 ```
 ![DQ Checks](duplicates.png)
+
+##UPTO HERE!
 <a id = 'munge_eda'></a>
 ## Data Munging and EDA
 
