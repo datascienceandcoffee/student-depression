@@ -72,6 +72,14 @@ df.head()
 
 ![First few rows of the student depression dataset](df_head.png)
 
+### Record Count
+
+```python
+print(f"Number of records: {len(df):,}")
+```
+![First few rows of the student depression dataset](number_of_records.png)
+
+
 <a id = 'toolsused'></a>
 ## Tools Used
 
@@ -88,6 +96,19 @@ df.head()
 | Google Colab| Allowed Python notebook to be accessible for portfolio. |
 | GitHub | Presented the project, notebook and visualisations. |
 
+```python
+def missing_summary(data):
+    # Count nulls, blank strings and the text nan for every column.
+    as_text = data.astype(str).apply(lambda s: s.str.strip().str.lower())
+    missing = data.isna() | as_text.isin(["", "nan"])
+    counts = missing.sum().reset_index()
+    counts.columns = ["column_name", "missing_count"]
+    counts["missing_percent"] = (100 * counts["missing_count"] / len(data)).round(2)
+    return counts.sort_values("missing_count", ascending=False)
+
+display(missing_summary(df))
+
+```
 <a id = 'munge_eda'></a>
 ## Data Munging and EDA
 
