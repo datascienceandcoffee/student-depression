@@ -58,6 +58,16 @@ The Student Depression Dataset is a public dataset, which is stored in Kaggle.
 | Financial Stress | Numerical rating of financial stress. |
 | Family History of Mental Illness | Recorded Yes/No answer about family history of mental illness. |
 | Depression | Recorded outcome label: 1 indicates depression and 0 indicates no depression; not a confirmed clinical diagnosis. |
+
+## Loading the Data
+
+```python
+import pandas as pd
+
+df = pd.read_csv("Student_Depression_Dataset.csv")
+df.head()
+```
+
 <a id = 'munge_eda'></a>
 ## Data Munging and EDA
 
