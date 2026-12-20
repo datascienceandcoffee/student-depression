@@ -67,6 +67,9 @@ import pandas as pd
 df = pd.read_csv("Student_Depression_Dataset.csv")
 df.head()
 ```
+## Dataset Preview
+
+![First few rows of the student depression dataset](data_preview.png)
 
 <a id = 'munge_eda'></a>
 ## Data Munging and EDA
