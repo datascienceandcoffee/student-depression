@@ -10,7 +10,7 @@
 <br>
 
 <p align="center">
-  <img src="images/liquor.jpeg">
+  (college.png)
 </p>        
 <br>
 
