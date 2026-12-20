@@ -29,28 +29,11 @@
 This project explored how academic pressure, financial stress and lifestyle factors were associated with recorded depression in students. It aimed to identify patterns in the data and compare logistic regression with random forest to assess whether a more complex model improved classification. The analysis also considered model errors, differences between student groups and the limitations of using the findings beyond this dataset.
 
 
-#### Demographics
-
-I focused on the following quantities:
-- The ratio between sales and volume for each county, i.e., the number of dollars per liter sold. If this ratio is high in a given county, the stores in that county are, on average, high-end stores. 
-- Another critical ratio is the number of stores per area. The meaning of a high value of this ratio is not so straightforward since it may indicate either that the market is saturated, or that the county is a strong market for this type of product and would welcome a new store (an example would be a county close to some major university). In contrast, a low value may indicate a market with untapped potential or a market with a population which is not a target of this type of store.
-- Another important ratio is consumption/person, i.e., the consumption *per capita*. The knowledge of the profile of the population in the county (if they are "light" or "heavy" drinkers) would undoubtedly help the owner decide whether to open or not a new storefront there.
-
-#### Nearby businesses
-
-Competition is a critical component, and can be indirectly measured by the ratio of the number of stores and the population.
-
-#### Aggregated human ﬂow/foot traffic
-
-For this information to be useful, we would need more granular data such as apps check-ins. Population and population density will be used as proxies.
-
 <a id = 'data'></a>
 ## Getting data
 
-Three datasets were used namely:
-- A dataset containing the spirits purchase information of Iowa Class “E” liquor licensees by product and date of purchase.
-- A dataset with information about population per county
-- A database containing information about incomes
+The Student Depression Dataset is a public dataset, which is stored in Kaggle.
+[View the open Dataset]  (https://www.kaggle.com/datasets/hopesb/student-depression-dataset/data)
 
 <a id = 'munge_eda'></a>
 ## Data Munging and EDA
