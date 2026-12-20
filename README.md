@@ -1,8 +1,7 @@
 
 ## How well do academic pressure, financial stress and lifestyle factors classify recorded depression status? ([View the analysis notebook](Student_Depression_Analysis_Colab.ipynb)) 
 
-
-**The code is available [here](http://nbviewer.jupyter.org/github/marcotav/machine-learning-regression-models/blob/master/retail/notebooks/retail-recommendations.ipynb) or by clicking on the [view code] link above.**
+[View the dataset](Student_Depression_Dataset.csv)
 
 
 
