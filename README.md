@@ -17,7 +17,8 @@
 <p align="center">
   <a href="#summary"> Summary </a> •
   <a href="#data"> Getting data </a> •
-  <a href="#datainfo"> Getting to know the Data </a> •
+  <a href="#datainfo"> Data Features</a> •
+  <a href="#toolsused"> Tools Used </a> •
   <a href="#munge_eda"> Data Munging and EDA </a> •
   <a href="#mine"> Mining the data </a> •
   <a href="#models"> Building the models </a> •
@@ -70,6 +71,22 @@ df.head()
 ## Dataset Preview
 
 ![First few rows of the student depression dataset](df_head.png)
+
+<a id = 'toolsused'></a>
+## Tools Used
+
+
+| Tool | Purpose |
+|---|---|
+| Databricks | Ran the Python notebook and displayed code, explanations and results. |
+| Python | Prepared, explored and modelled the data. |
+| pandas | Loaded the CSV and cleaned and organised the data. |
+| NumPy | Supported numerical calculations. |
+| Matplotlib and seaborn | Created charts to explore patterns and communicate findings. |
+| scikit-learn | Provided preprocessing, logistic regression, random forest and model evaluation. |
+| statsmodels | Calculated adjusted odds ratios and confidence intervals. |
+| Google Colab| Allowed Python notebook to be accessible for portfolio. |
+| GitHub | Presented the project, notebook and visualisations. |
 
 <a id = 'munge_eda'></a>
 ## Data Munging and EDA
