@@ -19,6 +19,7 @@
   <a href="#data"> Getting data </a> •
   <a href="#datainfo"> Data Features</a> •
   <a href="#toolsused"> Tools Used </a> •
+  <a href="#dq"> Data Quality Checks </a> •
   <a href="#munge_eda"> Data Munging and EDA </a> •
   <a href="#mine"> Mining the data </a> •
   <a href="#models"> Building the models </a> •
@@ -80,7 +81,7 @@ print(f"Number of records: {len(df):,}")
 ![First few rows of the student depression dataset](number_of_records.png)
 
 
-<a id = 'toolsused'></a>
+<a id = 'dq'></a>
 ## Tools Used
 
 
@@ -96,6 +97,11 @@ print(f"Number of records: {len(df):,}")
 | Google Colab| Allowed Python notebook to be accessible for portfolio. |
 | GitHub | Presented the project, notebook and visualisations. |
 
+
+
+<a id = 'toolsused'></a>
+## Data Quality Checks
+Checking for Missing Values
 ```python
 def missing_summary(data):
     # Count nulls, blank strings and the text nan for every column.
@@ -109,6 +115,16 @@ def missing_summary(data):
 display(missing_summary(df))
 
 ```
+
+![DQ Checks](missing_summary.png)
+
+Checking for Duplicates 
+
+```python
+print("Extra exact duplicates:", n_raw - len(df.drop_duplicates()))
+print("Extra repeated answer rows, ignoring id:", n_raw - len(df.drop_duplicates(subset=content_cols)))
+```
+
 <a id = 'munge_eda'></a>
 ## Data Munging and EDA
 
