@@ -37,6 +37,7 @@ The Student Depression Dataset is a public dataset, which is stored in Kaggle.
 [View the open Dataset]  (https://www.kaggle.com/datasets/hopesb/student-depression-dataset/data)
 
 <a id = 'datainfo'></a>
+## Features
 | Feature | Description |
 |---|---|
 | id | Identifier for each record. |
