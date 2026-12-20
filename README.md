@@ -16,7 +16,6 @@
 
 <p align="center">
   <a href="#summary"> Summary </a> •
-  <a href="#pre"> Preamble </a> •
   <a href="#data"> Getting data </a> •
   <a href="#munge_eda"> Data Munging and EDA </a> •
   <a href="#mine"> Mining the data </a> •
@@ -27,12 +26,8 @@
 
 <a id = 'summary'></a>
 ## Summary
-Based on a dataset containing the spirits purchase information of Iowa Class E liquor licensees by product and date of purchase (link) this project provides recommendations on where to open new stores in the state of Iowa. I first conducted a thorough exploratory data analysis and then built several multivariate regression models of total sales by county, using both Lasso and Ridge regularization, and based on these models, I made recommendations about new locations. 
+This project explored how academic pressure, financial stress and lifestyle factors were associated with recorded depression in students. It aimed to identify patterns in the data and compare logistic regression with random forest to assess whether a more complex model improved classification. The analysis also considered model errors, differences between student groups and the limitations of using the findings beyond this dataset.
 
-<a id = 'pre'></a>
-## Preamble
-
-Expansion plans traditionally use subsets of the following mix of data:
 
 #### Demographics
 
