@@ -10,7 +10,7 @@
 <br>
 
 <p align="center">
-  (college.png)
+  ![Description of the image](college_png)
 </p>        
 <br>
 
