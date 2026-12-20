@@ -10,7 +10,7 @@
 <br>
 
 <p align="center">
-  ![Description of the image](college_png)
+  ![Classifying Depression in Students](college.png)
 </p>        
 <br>
 
