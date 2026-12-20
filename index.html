@@ -68,13 +68,12 @@
 <div class="stats">
   <div class="stat"><b>27,901</b><span>students in the dataset</span></div>
   <div class="stat"><b>58.5%</b><span>labelled as depressed</span></div>
-  <div class="stat"><b>~84%</b><span>model accuracy on unseen data</span></div>
-  <div class="stat"><b>0.92</b><span>ROC-AUC</span></div>
+  <div class="stat"><b>~80%</b><span>model accuracy on unseen data</span></div>
+  <div class="stat"><b>0.87</b><span>ROC-AUC</span></div>
 </div>
 
 <h2>The data</h2>
 <p>Each row is one student, with columns such as age, gender, academic pressure, financial stress, sleep duration, dietary habits, study hours, family history and a question about suicidal thoughts. The target is <code>Depression</code> (1 = yes, 0 = no), so this is a <strong>classification</strong> problem.</p>
-<p>The classes are fairly balanced, so a lazy model that always guesses &ldquo;depressed&rdquo; would already be right about <strong>58.5%</strong> of the time. That is the <strong>baseline</strong> any real model has to beat.</p>
 
 <h2>Preparing the data</h2>
 <ul>
