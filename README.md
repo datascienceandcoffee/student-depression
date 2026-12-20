@@ -69,7 +69,7 @@ df.head()
 ```
 ## Dataset Preview
 
-![First few rows of the student depression dataset](data_preview.png)
+![First few rows of the student depression dataset](df_head.png)
 
 <a id = 'munge_eda'></a>
 ## Data Munging and EDA
