@@ -21,7 +21,7 @@
   <a href="#toolsused"> Tools Used </a> •
   <a href="#dq"> Data Quality Checks </a> •
   <a href="#cleaning"> Cleaning Data </a> •
-  <a href="#munge_eda"> Data Munging and EDA </a> •
+  <a href="#EDA"> EDA </a> •
   <a href="#mine"> Mining the data </a> •
   <a href="#models"> Building the models </a> •
   <a href="#plots"> Plotting results </a> •
@@ -147,32 +147,106 @@ No exact duplicates or repeated answer rows were found.
 Older students and zero ratings were retained and assessed through
 sensitivity checks.
 
+```python
+clean_df = df.copy()
+
+# Trim text columns; empty strings become missing
+for c in string_cols:
+    trimmed = clean_df[c].astype("object").map(lambda v: v.strip() if isinstance(v, str) else v)
+    clean_df[c] = trimmed.replace("", np.nan)
+
+# Convert numeric predictors and the outcome to numbers; unparseable values become missing
+for c in numeric_features + [TARGET]:
+    clean_df[c] = pd.to_numeric(clean_df[c], errors="coerce")
+
+
+
+    # Record the original number of rows
+audit = [{"step": "Raw file", "records": n_raw}]
+
+# Keep students only
+clean_df = clean_df.loc[
+    clean_df["Profession"].str.lower() == "student"
+].copy()
+
+audit.append({"step": "Keep students", "records": len(clean_df)})
+
+# Keep valid outcomes and remove work columns
+clean_df = clean_df.loc[clean_df[TARGET].isin([0, 1])].copy()
+clean_df = clean_df.drop(columns=["Work Pressure", "Job Satisfaction"])
+
+audit.append({
+    "step": "Keep valid outcomes; remove work columns",
+    "records": len(clean_df)
+})
+
+# Count unclear answers, then replace them with missing values
+columns = ["Sleep Duration", "Dietary Habits", "Degree"]
+
+changes = (
+    clean_df[columns].eq("Others").sum()
+    .rename_axis("column")
+    .reset_index(name="values_changed")
+)
+
+clean_df[columns] = clean_df[columns].replace("Others", np.nan)
+
+n_clean = len(clean_df)
+audit.append({
+    "step": "Replace unclear answers; retain rows",
+    "records": n_clean
+})
+
+# Display the cleaning audit
+audit_table = pd.DataFrame(audit)
+audit_table["records_removed"] = (
+    audit_table["records"].diff().fillna(0).astype(int) * -1
+)
+
+display(audit_table)
+display(changes)
+display(missing_summary(clean_df))
+display(clean_df[numeric_features].describe())
+
+
+```
+
+![Cleaning](data_cleaning.png)
+
+
+
+<a id = 'EDA'></a>
+## Exploratory Data Analysis
+
+## Exploratory Data Analysis
+
+EDA was carried out on the training data to explore distributions,
+unusual values and relationships with recorded depression.
+
+The analysis included:
+
+- Checking the outcome balance: 58.3% of training records had a
+  depression label and 41.7% did not.
+  
+- Using histograms and box plots to examine numerical variables.
+  Unusual ages were reviewed and retained because mature students
+  can be students.
+- Comparing recorded depression percentages across academic pressure
+  and financial stress ratings. Higher ratings were associated with
+  higher percentages of depression labels.
+- Exploring differences by sleep duration, dietary habits, study
+  satisfaction and family history of mental illness.
+- Using a correlation heatmap to examine relationships. Academic
+  pressure had the strongest positive correlation with recorded
+  depression (0.47), followed by financial stress (0.37).
+- Displaying group sizes alongside percentages to highlight where
+  findings were based on very few records.
+
+These comparisons describe patterns within the dataset. They do not
+account for all other factors or establish that any factor causes
+depression.
+
 ##UPTO HERE!
-<a id = 'munge_eda'></a>
-## Data Munging and EDA
-
-Data munging included:
-- Checking the time span of the data and dropping 2016 data (which contained only three months)
-- Eliminating symbols in the data, dropping `NaNs` and converting objects to floats
-- Conversion of columns of objects into columns of float
-- Dropping `NaN` values 
-- Converting store numbers to strings. 
-- Examining the data we find that the maximum values in all columns were many standard deviations larger than the mean, indicating the presence of outliers. Keeping outliers in the analysis would inflate the predicted sales. Also, since the goal is to predict the *most likely performance* for each store keeping exceptionally well-performing stores would be detrimental.
-
-To exclude dollar signs for example I used:
-```
-for col in cols_with_dollar:
-    df[col] = df[col].apply(lambda x: x.strip('$')).astype('float')
-```
-To plot histograms I found it convenient to write a simple function:
-```
-def draw_histograms(df,col,bins):
-    df[col].hist(bins=bins);
-    plt.title(col);
-    plt.xlabel(col);
-    plt.xticks(rotation=90);
-    plt.show();
-```
 <a id = 'mine'></a>
 ## Mining the data
 
