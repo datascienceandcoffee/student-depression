@@ -218,7 +218,6 @@ display(clean_df[numeric_features].describe())
 <a id = 'EDA'></a>
 ## Exploratory Data Analysis
 
-## Exploratory Data Analysis
 
 EDA was carried out on the training data to explore distributions,
 unusual values and relationships with recorded depression.
