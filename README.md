@@ -258,6 +258,7 @@ Feature engineering was done to turn the original answers into useful model inpu
 - Suicidal thoughts: converted Yes/No into 1/0 so models could be compared with and without this answer.
 - Other categories: encoded as numerical columns because the models cannot use text directly.
 - Scaling: put numerical inputs on a comparable scale for logistic regression.
+  
 ```python
 sleep_map = {"Less than 5 hours": 1.0, "5-6 hours": 2.0, "7-8 hours": 3.0, "More than 8 hours": 4.0}
 diet_map = {"Unhealthy": 0.0, "Moderate": 1.0, "Healthy": 2.0}
@@ -293,15 +294,32 @@ display(clean_df.groupby(["Degree Level", "Degree"], dropna=False).size().reset_
 model_numeric_features = numeric_features + ["Sleep Ordinal", "Diet Ordinal"]
 model_categorical_features = ["Gender", "Degree Level", "Family History of Mental Illness"]
 ```
+
+
+
 ## Model Preparation
 
 ### Training and Test Split
-
 A stratified split allocated 80% of records to training and 20% to
 testing, keeping similar proportions of depression labels in both sets.
 
 Training data was used for exploration, preprocessing, tuning and model
 selection. Test data was kept separate for final evaluation.
+
+
+```python
+train_pd, test_pd = train_test_split(clean_df, test_size=0.2, random_state=SEED, stratify=clean_df[TARGET])
+train_pd = train_pd.reset_index(drop=True)
+test_pd = test_pd.reset_index(drop=True)
+
+for name, data in [("Training", train_pd), ("Test", test_pd)]:
+    print(name, len(data))
+    split_balance = data[TARGET].astype(int).value_counts().sort_index().rename("count").to_frame()
+    split_balance["percentage"] = (100 * split_balance["count"] / len(data)).round(2)
+    display(split_balance)
+```
+![TT](training_test.png)
+
 
 
 ### Predictor Scenarios
@@ -312,92 +330,8 @@ selection. Test data was kept separate for final evaluation.
 
 ### Models and Baseline
 
-### Cross Validation and Tuning
-
-#### Steps:
-- First I needed to choose the proper predictors. I looked for strong correlations between variables to avoid problems with multicollinearity. 
-- Also, variables that changed very little had little impact and they were therefore not included as predictors. 
-- I then studied correlations between predictors. 
-- I saw from the correlation matrices that `num_stores` and `stores_per_area` are highly correlated. Furthermore, both are highly correlated to the target variable `sale_dollars`. Both things also happen with `store_population_ratio` and `consumption_per_capita`.
-
-A heatmap of correlations using `Seaborn` follows:
-
-<p align="center">
-   <img src="https://github.com/marcotav/retail-store-expansion-analysis/blob/master/hm3.png" width="400">
-<p/>
-
-To generate scatter plots for all the predictors (which provided similar information as the correlation matrices) we write:
-```
-g = sns.pairplot(df[cols_to_keep])
-for ax in g.axes.flatten():    # from [6]
-    for tick in ax.get_xticklabels(): 
-        tick.set(rotation=90);
-```
-<p align="center">
-   <img src="https://github.com/marcotav/retail-store-expansion-analysis/blob/master/output.png" width="700">
-<p/>
 
 
-<a id = 'models'></a>
-## Building the models
-
-Using `scikit-learn` and `statsmodels`, I built the necessary models and valuated their fit. For that I generated all combinations of useful relevant features using the `itertools` module. 
-
-Preparing training and test sets:
-```
-# choose candidate features
-features = ['num_stores','population', 'store_population_ratio', \
- 'consumption_per_capita',  'stores_per_area', u'per_capita_income']
-# defining the predictors and the target
-X,y = df_final[features], df_final['sale_dollars']
-# train-test split
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=.3)
-```
-I now generate combinations of features:
-
-```
-combs = []
-for num in range(1,len(features)+1):
-    combs.append([i[0] for i in list(itertools.combinations(features, num))])
-```
-
-I then instantiated the models and tested them. The code below makes a list of `r2` combinations and finds the best predictors using `itemgetter`:
-```
-lr = linear_model.LinearRegression(normalize=True)
-ridge = linear_model.RidgeCV(cv=5)
-lasso = linear_model.LassoCV(cv=5)
-models = [lr,lasso,ridge]
-r2_comb_lst = []
-for comb in combs:        
-    for m in models:
-        model = m.fit(X_train[comb],y_train)
-        r2 = m.score(X_test[comb], y_test)
-        r2_comb_lst.append([round(r2,3),comb,str(model).split('(')[0]])
-        
-r2_comb_lst.sort(key=operator.itemgetter(1))
-```
-The best predictors were obtained via:
-```
-r2_comb_lst[-1][1]
-```
-Dropping highly correlated predictors I redefined `X` and `y` and built a Ridge model:
-```
-X ,y = df_final[features], df_final['sale_dollars']
-ridge = linear_model.RidgeCV(cv=5)
-model = ridge.fit(X,y)
-```
-
-<a id = 'plots'></a>
-## Plotting results
-
-I then plotted the predictions versus the true value:
-
-<p align="center">
-   <img src="https://github.com/marcotav/retail-store-expansion-analysis/blob/master/test.jpg" width="500">
-<p/>
-
-<a id = 'conc'></a>
-## Conclusions and recommendations:
 
 
 
