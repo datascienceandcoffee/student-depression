@@ -238,14 +238,15 @@ The analysis included:
   
 - Exploring differences by sleep duration, dietary habits, study
   satisfaction and family history of mental illness.
+
+  
 - Using a correlation heatmap to examine relationships. Academic
   pressure had the strongest positive correlation with recorded
   depression (0.47), followed by financial stress (0.37).
-- Displaying group sizes alongside percentages to highlight where
-  findings were based on very few records.
+![EDA](correlation_heatmap.png)
 
-These comparisons describe patterns within the dataset. They do not
-account for all other factors or establish that any factor causes
+Recorded depression increased from 19.5% at academic pressure level 1 to 85.8% at level 5. This supports further investigation of academic pressure, but the comparison does not account for other factors or establish causation.
+These comparisons describe patterns within the dataset. They do not establish that any factor causes
 depression.
 
 ##UPTO HERE!
