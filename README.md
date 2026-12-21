@@ -22,7 +22,7 @@
   <a href="#dq"> Data Quality Checks </a> •
   <a href="#cleaning"> Cleaning Data </a> •
   <a href="#EDA"> EDA </a> •
-  <a href="#mine"> Mining the data </a> •
+  <a href="#fe"> Feature Engineering </a> •
   <a href="#models"> Building the models </a> •
   <a href="#plots"> Plotting results </a> •
   <a href="#conc"> Conclusions and recommendations</a> 
@@ -250,12 +250,69 @@ These comparisons describe patterns within the dataset. They do not establish th
 depression.
 
 ##UPTO HERE!
-<a id = 'mine'></a>
-## Mining the data
+<a id = 'fe'></a>
+## Feature Engineering
+Feature engineering was done to turn the original answers into useful model inputs.
+- Sleep and diet: converted words into ordered numbers so the models could use them.
+- Degree: grouped many qualification titles into four levels, reducing small categories.
+- Suicidal thoughts: converted Yes/No into 1/0 so models could be compared with and without this answer.
+- Other categories: encoded as numerical columns because the models cannot use text directly.
+- Scaling: put numerical inputs on a comparable scale for logistic regression.
+```python
+sleep_map = {"Less than 5 hours": 1.0, "5-6 hours": 2.0, "7-8 hours": 3.0, "More than 8 hours": 4.0}
+diet_map = {"Unhealthy": 0.0, "Moderate": 1.0, "Healthy": 2.0}
+postgraduate_degrees = ["MSc", "MCA", "M.Tech", "M.Ed", "M.Pharm", "M.Com", "MBA", "MA", "MD", "LLM", "MHM", "ME"]
 
-Some of steps for mining the data included: computing the total sales per county, creating a profit column, calculating profit per store and the sales per volume, dropping outliers, calculating both stores per person and alcohol consumption per person ratios.
 
-I then looked for any statistical relationships, correlations, or other relevant properties of the dataset. 
+def degree_level(degree):
+    if pd.isna(degree):
+        return np.nan
+    if degree == "Class 12":
+        return "School"
+    if degree == "PhD":
+        return "Doctoral"
+    if degree in postgraduate_degrees:
+        return "Postgraduate"
+    return "Undergraduate"
+
+
+clean_df["Sleep Ordinal"] = clean_df["Sleep Duration"].map(sleep_map)    # unlisted or missing answers become missing
+clean_df["Diet Ordinal"] = clean_df["Dietary Habits"].map(diet_map)
+clean_df["Degree Level"] = clean_df["Degree"].map(degree_level)
+clean_df["Suicidal Thoughts"] = clean_df[SUICIDAL_COL].map({"Yes": 1.0, "No": 0.0})
+
+# Safety check: every real (non-missing) answer must have been mapped
+for source, output in [("Sleep Duration", "Sleep Ordinal"), ("Dietary Habits", "Diet Ordinal")]:
+    unmapped = int((clean_df[source].notna() & clean_df[output].isna()).sum())
+    assert unmapped == 0, f"{unmapped} {source} answers were not mapped; check spelling in the mapping."
+
+print("Degree grouping (review that each degree sits in a sensible level):")
+display(clean_df.groupby(["Degree Level", "Degree"], dropna=False).size().reset_index(name="count"))
+
+# Final predictor lists used by the models (City is excluded from all model inputs)
+model_numeric_features = numeric_features + ["Sleep Ordinal", "Diet Ordinal"]
+model_categorical_features = ["Gender", "Degree Level", "Family History of Mental Illness"]
+```
+## Model Preparation
+
+### Training and Test Split
+
+A stratified split allocated 80% of records to training and 20% to
+testing, keeping similar proportions of depression labels in both sets.
+
+Training data was used for exploration, preprocessing, tuning and model
+selection. Test data was kept separate for final evaluation.
+
+
+### Predictor Scenarios
+
+### Preprocessing Pipelines
+
+## Model Development
+
+### Models and Baseline
+
+### Cross Validation and Tuning
 
 #### Steps:
 - First I needed to choose the proper predictors. I looked for strong correlations between variables to avoid problems with multicollinearity. 
@@ -342,13 +399,6 @@ I then plotted the predictions versus the true value:
 <a id = 'conc'></a>
 ## Conclusions and recommendations:
 
-The following recommendations were provided:
-
-- Linn has higher sales which in part is because it has larger population which is not very useful information. 
-- Next, ordering stores by `sales_per_litters` we obtain which counties have more high-end stores (Johnson has the higher number).
-- We would recommend Johnson for a new store *if the goal of the the owner is to build new high-end stores*. 
-- If the plan is to open more stores but with cheaper products, Johnson is not the place to choose. The less saturated market is Decatur. But as discussed before this information does not provide have a unique recommendation and a more thorough analysis is needed. 
-- The county with weaker competition is Butler. This could provided untapped potential. However, the absence of a reasonable number of stores may indicate, as observed before, that the county's population is simply not interested in this category of product. Again, further investigation must be carried out.
 
 
 
