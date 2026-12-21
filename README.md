@@ -227,6 +227,7 @@ The analysis included:
 
 - Checking the outcome balance: 58.3% of training records had a
   depression label and 41.7% did not.
+![Cleaning](outcome_balance.png)
   
 - Using histograms and box plots to examine numerical variables.
   Unusual ages were reviewed and retained because mature students
@@ -234,6 +235,8 @@ The analysis included:
 - Comparing recorded depression percentages across academic pressure
   and financial stress ratings. Higher ratings were associated with
   higher percentages of depression labels.
+![EDA](depression_categories.png)
+  
 - Exploring differences by sleep duration, dietary habits, study
   satisfaction and family history of mental illness.
 - Using a correlation heatmap to examine relationships. Academic
