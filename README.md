@@ -20,6 +20,7 @@
   <a href="#datainfo"> Data Features</a> •
   <a href="#toolsused"> Tools Used </a> •
   <a href="#dq"> Data Quality Checks </a> •
+  <a href="#cleaning"> Cleaning Data </a> •
   <a href="#munge_eda"> Data Munging and EDA </a> •
   <a href="#mine"> Mining the data </a> •
   <a href="#models"> Building the models </a> •
@@ -125,6 +126,26 @@ print("Extra exact duplicates:", n_raw - len(df.drop_duplicates()))
 print("Extra repeated answer rows, ignoring id:", n_raw - len(df.drop_duplicates(subset=content_cols)))
 ```
 ![DQ Checks](duplicates.png)
+
+<a id = 'cleaning'></a>
+## Data Cleaning
+
+
+| Action | Reason | Records or values affected |
+|---|---|---:|
+| Removed non student records | Kept the analysis focused on students | 31 records removed |
+| Changed “Others” in Sleep Duration to missing | The answer did not specify a sleep category | 18 values |
+| Changed “Others” in Dietary Habits to missing | The answer did not specify a dietary category | 12 values |
+| Changed “Others” in Degree to missing | The qualification was unclear | 35 values |
+| Removed Work Pressure and Job Satisfaction | These columns had little variation in the student sample | 2 columns |
+
+The original dataset contained **27,901 records**.
+After cleaning, **27,870 records remained**.
+Changing individual answers to missing did not remove additional rows.
+
+No exact duplicates or repeated answer rows were found.
+Older students and zero ratings were retained and assessed through
+sensitivity checks.
 
 ##UPTO HERE!
 <a id = 'munge_eda'></a>
