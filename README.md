@@ -508,7 +508,8 @@ best settings. The test data was kept separate until final evaluation.
 ![MD](model_test.png)
 
 
-<a href="#ME"> Model Evaluation </a> •
+
+<a id = 'ME'></a>
 ## Model Evaluation and Results
 The models were tested on data they had not trained on.
 The main results excluded the suicidal thoughts answer.
@@ -543,7 +544,8 @@ to be assessed using the other factors alone.
 
 
   
-  <a href="#CONC"> Conclusion </a> •
+  
+<a id = 'CONC'></a>
 ## Conclusion
 ![Final](final_model_results.png)
 
