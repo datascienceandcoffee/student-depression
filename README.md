@@ -508,7 +508,7 @@ best settings. The test data was kept separate until final evaluation.
 ![MD](model_test.png)
 
 
-
+<a href="#ME"> Model Evaluation </a> •
 ## Model Evaluation and Results
 The models were tested on data they had not trained on.
 The main results excluded the suicidal thoughts answer.
@@ -541,8 +541,13 @@ to be assessed using the other factors alone.
 
 ![SI](suicidal_impact.png)
 
+
+  
+  <a href="#CONC"> Conclusion </a> •
 ## Conclusion
 ![Final](final_model_results.png)
+
+
 Academic pressure and financial stress were associated with recorded
 depression, supporting the project hypothesis.
 
