@@ -528,4 +528,13 @@ The models predicted recorded labels, not clinical diagnoses.
 
 Both models performed better than the baseline. Random forest missed fewer depression labels than logistic regression, but incorrectly flagged slightly more records without a depression label.
 Logistic regression missed 491 depression labels and incorrectly flagged 673 records without the label. Random forest missed fewer (450) but incorrectly flagged slightly more (680).
+![CM](confusion_matrix.png)
 
+
+Including suicidal thoughts improved both models’ performance.
+Logistic regression’s test ROC AUC increased from 0.867 to 0.921,
+while random forest’s increased from 0.866 to 0.920.
+
+The main analysis excluded this answer because it may reflect
+symptoms closely linked to depression. This allowed the models
+to be assessed using the other factors alone.
