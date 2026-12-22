@@ -30,9 +30,17 @@
   
 </p>
 
+
+
+
+
 <a id = 'summary'></a>
 ## Summary
 This project explored how academic pressure, financial stress and lifestyle factors were associated with recorded depression in students. It aimed to identify patterns in the data and compare logistic regression with random forest to assess whether a more complex model improved classification. The analysis also considered model errors, differences between student groups and the limitations of using the findings beyond this dataset.
+
+
+
+
 
 
 <a id = 'data'></a>
@@ -40,6 +48,10 @@ This project explored how academic pressure, financial stress and lifestyle fact
 
 The Student Depression Dataset is a public dataset, which is stored in Kaggle.
 [View the open Dataset]  (https://www.kaggle.com/datasets/hopesb/student-depression-dataset/data)
+
+
+
+
 
 <a id = 'datainfo'></a>
 ## Features
@@ -64,6 +76,10 @@ The Student Depression Dataset is a public dataset, which is stored in Kaggle.
 | Family History of Mental Illness | Recorded Yes/No answer about family history of mental illness. |
 | Depression | Recorded outcome label: 1 indicates depression and 0 indicates no depression; not a confirmed clinical diagnosis. |
 
+
+
+
+
 ## Loading the Data
 
 ```python
@@ -84,6 +100,11 @@ print(f"Number of records: {len(df):,}")
 ![First few rows of the student depression dataset](number_of_records.png)
 
 
+
+
+
+
+
 <a id = 'dq'></a>
 ## Tools Used
 
@@ -99,6 +120,10 @@ print(f"Number of records: {len(df):,}")
 | statsmodels | Calculated adjusted odds ratios and confidence intervals. |
 | Google Colab| Allowed Python notebook to be accessible for portfolio. |
 | GitHub | Presented the project, notebook and visualisations. |
+
+
+
+
 
 
 
@@ -128,6 +153,10 @@ print("Extra exact duplicates:", n_raw - len(df.drop_duplicates()))
 print("Extra repeated answer rows, ignoring id:", n_raw - len(df.drop_duplicates(subset=content_cols)))
 ```
 ![DQ Checks](duplicates.png)
+
+
+
+
 
 <a id = 'cleaning'></a>
 ## Data Cleaning
@@ -215,6 +244,10 @@ display(clean_df[numeric_features].describe())
 
 ![Cleaning](data_cleaning.png)
 
+
+
+
+
 <a id = 'fe'></a>
 ## Feature Engineering
 Feature engineering was done to turn the original answers into useful model inputs.
@@ -263,6 +296,8 @@ model_categorical_features = ["Gender", "Degree Level", "Family History of Menta
 
 
 
+
+
 <a id = 'TT'></a>
 ### Training and Test Split
 A stratified split allocated 80% of records to training and 20% to
@@ -284,6 +319,10 @@ for name, data in [("Training", train_pd), ("Test", test_pd)]:
     display(split_balance)
 ```
 ![TT](training_test.png)
+
+
+
+
 
 
 <a id = 'EDA'></a>
@@ -319,6 +358,10 @@ The analysis included:
 Recorded depression increased from 19.5% at academic pressure level 1 to 85.8% at level 5. This supports further investigation of academic pressure, but the comparison does not account for other factors or establish causation.
 These comparisons describe patterns within the dataset. They do not establish that any factor causes
 depression.
+
+
+
+
 
 <a id = 'PS'></a>
 ### Predictor Scenarios
@@ -372,6 +415,10 @@ print("Training:", len(train_pd), "Test:", len(test_pd))
 
 
 
+
+
+
+
 <a id = 'pre'></a>
 ### Preprocessing
 
@@ -385,6 +432,46 @@ print("Training:", len(train_pd), "Test:", len(test_pd))
 Imputation, encoding and scaling were fitted within each cross
 validation training fold. This prevented validation and test data
 from influencing the fitted preprocessing steps.
+
+```python
+COMPLEXITY_ORDER = ["Logistic regression", "Random forest"]
+
+
+def make_preprocessor(numeric_cols, categorical_cols, scale_numeric=False):
+    """Column preparation: median-impute numerics (optionally scale them) and one-hot encode categories."""
+    numeric_steps = [("imputer", SimpleImputer(strategy="median"))]
+    if scale_numeric:
+        numeric_steps.append(("scaler", StandardScaler()))
+    try:
+        encoder = OneHotEncoder(handle_unknown="ignore", drop="first", sparse_output=False)
+    except TypeError:                                   # older scikit-learn versions use `sparse`
+        encoder = OneHotEncoder(handle_unknown="ignore", drop="first", sparse=False)
+    return ColumnTransformer([
+        ("numeric", Pipeline(numeric_steps), numeric_cols),
+        ("categorical", encoder, categorical_cols),
+    ])
+
+
+def make_search_specs(numeric_cols):
+    """Return {model name: (pipeline, tuning grid)} for the two candidate models."""
+    def pre(scale):
+        return make_preprocessor(numeric_cols, model_categorical_features, scale_numeric=scale)
+    return {
+        "Logistic regression": (
+            Pipeline([("preprocess", pre(True)),
+                      ("model", LogisticRegression(max_iter=3000, solver="lbfgs", random_state=SEED))]),
+            {"model__C": [0.1, 1.0, 10.0]}),
+        "Random forest": (
+            Pipeline([("preprocess", pre(False)),
+                      ("model", RandomForestClassifier(n_estimators=200, random_state=SEED, n_jobs=-1))]),
+            {"model__max_depth": [8, None], "model__min_samples_leaf": [5, 20]}),
+    }
+
+```
+
+
+
+
 
 
 <a id = 'MD'></a>
@@ -416,7 +503,7 @@ group had been used for checking.
 
 Different model settings were compared using ROC AUC to choose the
 best settings. The test data was kept separate until final evaluation.
-
+![MD](model_test.png)
 
 
 
