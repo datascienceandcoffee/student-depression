@@ -24,9 +24,10 @@
   <a href="#fe"> Feature Engineering </a> •
   <a href="#TT"> Training and Test Split </a> •
   <a href="#EDA"> EDA </a> •
-  <a href="#models"> Building the models </a> •
-  <a href="#plots"> Plotting results </a> •
-  <a href="#conc"> Conclusions and recommendations</a> 
+  <a href="#PS"> Predictor Scenarios </a> •
+  <a href="#pre"> Preprocessing </a> •
+  <a href="#MD"> Model Development </a> •
+  
 </p>
 
 <a id = 'summary'></a>
@@ -319,17 +320,102 @@ Recorded depression increased from 19.5% at academic pressure level 1 to 85.8% a
 These comparisons describe patterns within the dataset. They do not establish that any factor causes
 depression.
 
-##UPTO HERE!
-
-
-
+<a id = 'PS'></a>
 ### Predictor Scenarios
 
-### Preprocessing Pipelines
+Two sets of predictors were prepared:
 
+- **Scenario A:** Included the suicidal thoughts answer.
+- **Scenario B:** Excluded this answer and was used for the main analysis,
+  because it may reflect symptoms closely linked to depression.
+
+The identifier, City, Profession, Work Pressure and Job Satisfaction
+were excluded from model inputs.
+
+```python
+SCENARIOS = {
+    "A": {"label": "A: including suicidal thoughts",
+          "numeric": model_numeric_features + ["Suicidal Thoughts"]},
+    "B": {"label": "B: excluding suicidal thoughts (main)",
+          "numeric": model_numeric_features},
+}
+MAIN = "B"
+
+
+def prepare_predictors(data, numeric_cols, categorical_cols):
+    """Return the predictor columns with numeric types enforced and missing categories set to 'Unknown'."""
+    result = data[numeric_cols + categorical_cols].copy()
+    for c in numeric_cols:
+        result[c] = pd.to_numeric(result[c], errors="coerce").replace([np.inf, -np.inf], np.nan)
+    for c in categorical_cols:
+        result[c] = result[c].fillna("Unknown").astype(str)    # fixed value, learns nothing from test data
+    return result
+
+
+y_train = train_pd[TARGET].astype(int)
+y_test = test_pd[TARGET].astype(int)
+X_train = {k: prepare_predictors(train_pd, cfg["numeric"], model_categorical_features) for k, cfg in SCENARIOS.items()}
+X_test = {k: prepare_predictors(test_pd, cfg["numeric"], model_categorical_features) for k, cfg in SCENARIOS.items()}
+
+assert set(y_train.unique()) == {0, 1}, "Training needs both outcome classes."
+assert set(y_test.unique()) == {0, 1}, "Test needs both outcome classes."
+for k, cfg in SCENARIOS.items():
+    assert not X_train[k][cfg["numeric"]].isna().all().any(), "Review entirely missing numeric columns."
+print("Training:", len(train_pd), "Test:", len(test_pd))
+```
+
+| Dataset | Number of records |
+|---|---:|
+| Training | 22,296 |
+| Test | 5,574 |
+| **Total** | **27,870** |
+
+
+
+<a id = 'pre'></a>
+### Preprocessing
+
+- Missing numerical values were replaced with training medians.
+- Missing categorical answers were labelled “Unknown”.
+- Categorical variables were converted into numerical columns using
+  one hot encoding.
+- Numerical inputs were standardised for logistic regression.
+  Random forest did not require scaling.
+
+Imputation, encoding and scaling were fitted within each cross
+validation training fold. This prevented validation and test data
+from influencing the fitted preprocessing steps.
+
+
+<a id = 'MD'></a>
 ## Model Development
 
-### Models and Baseline
+Two models were compared:
+
+- **Logistic regression:** A simpler model that is easier to explain.
+- **Random forest:** A more complex model that can capture patterns
+  and interactions that logistic regression may miss.
+
+A baseline model predicted the most common outcome, providing a
+reference for comparison.
+
+Three fold cross validation tested the models on different parts of
+the training data. Grid search compared model settings using ROC AUC.
+
+Missing values, encoding and scaling were handled within the training
+folds to prevent data leakage.
+
+The models were then evaluated on the separate test set.
+
+<a id = 'CV'></a>
+### Cross Validation and Tuning
+
+The training data was divided into three groups. Each model learned
+from two groups and was checked on the third, repeating until every
+group had been used for checking.
+
+Different model settings were compared using ROC AUC to choose the
+best settings. The test data was kept separate until final evaluation.
 
 
 
