@@ -213,43 +213,6 @@ display(clean_df[numeric_features].describe())
 
 ![Cleaning](data_cleaning.png)
 
-
-
-<a id = 'EDA'></a>
-## Exploratory Data Analysis
-
-
-EDA was carried out on the training data to explore distributions,
-unusual values and relationships with recorded depression.
-
-The analysis included:
-
-- Checking the outcome balance: 58.3% of training records had a
-  depression label and 41.7% did not.
-![Cleaning](outcome_balance.png)
-  
-- Using histograms and box plots to examine numerical variables.
-  Unusual ages were reviewed and retained because mature students
-  can be students.
-- Comparing recorded depression percentages across academic pressure
-  and financial stress ratings. Higher ratings were associated with
-  higher percentages of depression labels.
-![EDA](depression_categories.png)
-  
-- Exploring differences by sleep duration, dietary habits, study
-  satisfaction and family history of mental illness.
-
-  
-- Using a correlation heatmap to examine relationships. Academic
-  pressure had the strongest positive correlation with recorded
-  depression (0.47), followed by financial stress (0.37).
-![EDA](correlation_heatmap.png)
-
-Recorded depression increased from 19.5% at academic pressure level 1 to 85.8% at level 5. This supports further investigation of academic pressure, but the comparison does not account for other factors or establish causation.
-These comparisons describe patterns within the dataset. They do not establish that any factor causes
-depression.
-
-##UPTO HERE!
 <a id = 'fe'></a>
 ## Feature Engineering
 Feature engineering was done to turn the original answers into useful model inputs.
@@ -319,6 +282,43 @@ for name, data in [("Training", train_pd), ("Test", test_pd)]:
     display(split_balance)
 ```
 ![TT](training_test.png)
+
+
+<a id = 'EDA'></a>
+## Exploratory Data Analysis
+
+
+EDA was carried out on the training data to explore distributions,
+unusual values and relationships with recorded depression.
+
+The analysis included:
+
+- Checking the outcome balance: 58.3% of training records had a
+  depression label and 41.7% did not.
+![Cleaning](outcome_balance.png)
+  
+- Using histograms and box plots to examine numerical variables.
+  Unusual ages were reviewed and retained because mature students
+  can be students.
+- Comparing recorded depression percentages across academic pressure
+  and financial stress ratings. Higher ratings were associated with
+  higher percentages of depression labels.
+![EDA](depression_categories.png)
+  
+- Exploring differences by sleep duration, dietary habits, study
+  satisfaction and family history of mental illness.
+
+  
+- Using a correlation heatmap to examine relationships. Academic
+  pressure had the strongest positive correlation with recorded
+  depression (0.47), followed by financial stress (0.37).
+![EDA](correlation_heatmap.png)
+
+Recorded depression increased from 19.5% at academic pressure level 1 to 85.8% at level 5. This supports further investigation of academic pressure, but the comparison does not account for other factors or establish causation.
+These comparisons describe patterns within the dataset. They do not establish that any factor causes
+depression.
+
+##UPTO HERE!
 
 
 
