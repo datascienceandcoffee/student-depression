@@ -538,3 +538,26 @@ while random forest’s increased from 0.866 to 0.920.
 The main analysis excluded this answer because it may reflect
 symptoms closely linked to depression. This allowed the models
 to be assessed using the other factors alone.
+
+![SI](suicidal_impact.png)
+
+## Conclusion
+
+Academic pressure and financial stress were associated with recorded
+depression, supporting the project hypothesis.
+
+Logistic regression and random forest performed similarly, with test
+ROC AUC scores of approximately 0.867. Logistic regression was preferred
+because it was simpler to explain, although random forest identified
+slightly more positive labels.
+
+Including suicidal thoughts improved performance, but the main analysis
+excluded this answer because it may closely reflect the outcome.
+
+The findings describe patterns within this dataset, not causes or
+clinical diagnoses. 
+
+Further work should test the models on independent
+data, investigate performance differences between groups and confirm
+data permissions before considering wider use.
+
