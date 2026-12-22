@@ -542,7 +542,7 @@ to be assessed using the other factors alone.
 ![SI](suicidal_impact.png)
 
 ## Conclusion
-
+![Final](final_model_results.png)
 Academic pressure and financial stress were associated with recorded
 depression, supporting the project hypothesis.
 
