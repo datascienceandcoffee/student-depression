@@ -27,7 +27,9 @@
   <a href="#PS"> Predictor Scenarios </a> •
   <a href="#pre"> Preprocessing </a> •
   <a href="#MD"> Model Development </a> •
-  
+  <a href="#CV"> Cross Validation </a> •
+  <a href="#ME"> Model Evaluation </a> •
+  <a href="#CONC"> Conclusion </a> •
 </p>
 
 
@@ -522,8 +524,8 @@ correct predictions and errors. Bootstrap intervals showed uncertainty
 in the ROC AUC results.
 
 The models predicted recorded labels, not clinical diagnoses.
+![ME](model_results.png)
 
-
-
-
+Both models performed better than the baseline. Random forest missed fewer depression labels than logistic regression, but incorrectly flagged slightly more records without a depression label.
+Logistic regression missed 491 depression labels and incorrectly flagged 673 records without the label. Random forest missed fewer (450) but incorrectly flagged slightly more (680).
 
