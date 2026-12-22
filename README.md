@@ -21,8 +21,9 @@
   <a href="#toolsused"> Tools Used </a> •
   <a href="#dq"> Data Quality Checks </a> •
   <a href="#cleaning"> Cleaning Data </a> •
-  <a href="#EDA"> EDA </a> •
   <a href="#fe"> Feature Engineering </a> •
+  <a href="#TT"> Training and Test Split </a> •
+  <a href="#EDA"> EDA </a> •
   <a href="#models"> Building the models </a> •
   <a href="#plots"> Plotting results </a> •
   <a href="#conc"> Conclusions and recommendations</a> 
@@ -260,8 +261,8 @@ model_categorical_features = ["Gender", "Degree Level", "Family History of Menta
 
 
 
-## Model Preparation
 
+<a id = 'TT'></a>
 ### Training and Test Split
 A stratified split allocated 80% of records to training and 20% to
 testing, keeping similar proportions of depression labels in both sets.
