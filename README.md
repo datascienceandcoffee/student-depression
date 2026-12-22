@@ -507,6 +507,23 @@ best settings. The test data was kept separate until final evaluation.
 
 
 
+## Model Evaluation and Results
+The models were tested on data they had not trained on.
+The main results excluded the suicidal thoughts answer.
+
+- **Accuracy:** How often predictions were correct.
+- **Precision:** How often a predicted depression label was correct.
+- **Recall:** How many actual depression labels were identified.
+- **F1 score:** A balance between precision and recall.
+- **ROC AUC:** How well the model separated the two label groups.
+
+Results were compared with the baseline. Confusion matrices showed
+correct predictions and errors. Bootstrap intervals showed uncertainty
+in the ROC AUC results.
+
+The models predicted recorded labels, not clinical diagnoses.
+
+
 
 
 
